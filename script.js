@@ -162,6 +162,12 @@ function initLocalStorage() {
         document.getElementById('contact-phone').textContent = data.phone;
         document.getElementById('contact-email').textContent = data.email;
 
+        // Update the final call-to-action contact line
+        const ctaEmail = document.getElementById('cta-email');
+        const ctaWhatsapp = document.getElementById('cta-whatsapp');
+        if (ctaEmail) ctaEmail.textContent = data.email;
+        if (ctaWhatsapp) ctaWhatsapp.textContent = `WhatsApp: ${data.whatsapp}`;
+
         // Update footer
         document.getElementById('footer-message').textContent = data.footerMessage;
         document.getElementById('footer-address').innerHTML = data.address.replace('\n', '<br>');
