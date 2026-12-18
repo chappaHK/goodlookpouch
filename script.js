@@ -127,8 +127,7 @@ function initLocalStorage() {
         footerCompany: 'SH Flexibles Private Limited. All Rights Reserved.'
     };
 
-    // Load data from localStorage or use defaults
-    function loadData() {
+    function readLocalData() {
         const data = {};
         Object.keys(defaultData).forEach(key => {
             data[key] = localStorage.getItem(key) || defaultData[key];
@@ -136,14 +135,41 @@ function initLocalStorage() {
         return data;
     }
 
+    // Shared file is what every visitor sees. localStorage is only a backup
+    // for this browser when that file is missing.
+    async function loadData() {
+        try {
+            const response = await fetch(`site-settings.json?ts=${Date.now()}`, { cache: 'no-store' });
+            if (response.ok) {
+                const remote = await response.json();
+                return { ...defaultData, ...remote };
+            }
+        } catch (error) {
+            // Fall through to this browser's saved copy.
+        }
+        return readLocalData();
+    }
+
     // Save data to localStorage
     function saveData(key, value) {
         localStorage.setItem(key, value);
     }
 
+    function downloadSettings(data) {
+        const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'site-settings.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     // Update UI with loaded data
-    function updateUI() {
-        const data = loadData();
+    async function updateUI(preset) {
+        const data = preset || await loadData();
 
         // Update floating contact buttons
         const whatsappBtn = document.getElementById('floating-whatsapp-btn');
@@ -154,6 +180,16 @@ function initLocalStorage() {
         }
         if (callBtn) {
             callBtn.href = `tel:${data.phone}`;
+        }
+
+        const whatsappPageBtn = document.getElementById('whatsapp-btn');
+        const callPageBtn = document.getElementById('call-btn');
+        const whatsappDigits = String(data.whatsapp || '').replace(/\D/g, '');
+        if (whatsappPageBtn && whatsappDigits) {
+            whatsappPageBtn.href = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Hello GoodLook Pouch, I am interested in your packaging services')}`;
+        }
+        if (callPageBtn && data.phone) {
+            callPageBtn.href = `tel:${data.phone}`;
         }
 
         // Update contact page
@@ -184,8 +220,8 @@ function initLocalStorage() {
     }
 
     // Initialize admin form with current data
-    function initAdminForm() {
-        const data = loadData();
+    async function initAdminForm() {
+        const data = await loadData();
         document.getElementById('admin-whatsapp').value = data.whatsapp;
         document.getElementById('admin-phone').value = data.phone;
         document.getElementById('admin-email').value = data.email;
@@ -200,6 +236,7 @@ function initLocalStorage() {
     return {
         loadData,
         saveData,
+        downloadSettings,
         updateUI,
         initAdminForm
     };
@@ -247,8 +284,10 @@ function initAdmin() {
     });
 
     // Save settings
-    saveBtn.addEventListener('click', () => {
+    saveBtn.addEventListener('click', async () => {
+        const current = await storage.loadData();
         const data = {
+            ...current,
             whatsapp: document.getElementById('admin-whatsapp').value,
             phone: document.getElementById('admin-phone').value,
             email: document.getElementById('admin-email').value,
@@ -260,15 +299,14 @@ function initAdmin() {
             footerMessage: document.getElementById('admin-footer-message').value
         };
 
-        // Save to localStorage
         Object.keys(data).forEach(key => {
             storage.saveData(key, data[key]);
         });
 
-        // Update UI
-        storage.updateUI();
+        storage.downloadSettings(data);
+        await storage.updateUI(data);
 
-        alert('Settings saved successfully!');
+        alert('Saved in this browser. Upload the downloaded site-settings.json to the hosted site so every visitor sees these details. GitHub Pages can take a few minutes to show the new file.');
     });
 
     // Logout handler
