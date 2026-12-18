@@ -357,6 +357,7 @@ button {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
 
@@ -612,11 +613,89 @@ button {
     letter-spacing: -0.02em;
 }
 
+.quote-form-intro,
+.quote-form-note {
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.quote-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 760px;
+    margin: 0 auto 0.75rem;
+    text-align: left;
+}
+
+.quote-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.quote-form-field-full,
+.quote-submit {
+    grid-column: 1 / -1;
+}
+
+.quote-form-field label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.quote-optional {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-light);
+}
+
+.quote-form-field input,
+.quote-form-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-white);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.quote-form-field input:focus,
+.quote-form-field select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.quote-submit {
+    min-height: 50px;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px;
+    background: #25d366;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.quote-submit:hover {
+    background: #20ba5a;
+    transform: translateY(-1px);
+}
+
+.quote-form-note {
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
 .contact-buttons {
     display: flex;
     gap: 1rem;
     justify-content: center;
-    margin-bottom: 4rem;
+    margin-bottom: 0.5rem;
     flex-wrap: wrap;
 }
 
@@ -1049,112 +1128,6 @@ button {
     color: var(--text-color);
 }
 
-/* ADMIN PAGE */
-.admin-container {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.admin-login {
-    background: var(--bg-white);
-    padding: 3rem;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    margin-bottom: 2rem;
-}
-
-.admin-title {
-    text-align: center;
-    font-size: 2rem;
-    font-weight: bold;
-    margin-bottom: 2rem;
-    color: var(--text-color);
-}
-
-.form-group {
-    margin-bottom: 1.5rem;
-}
-
-.form-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    color: var(--text-color);
-}
-
-.form-input {
-    width: 100%;
-    padding: 0.75rem;
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: border-color 0.3s ease;
-}
-
-.form-input:focus {
-    outline: none;
-    border-color: var(--primary-color);
-}
-
-.admin-save-note {
-    margin: 0 0 1rem;
-    color: var(--text-light, #4b5563);
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-
-.admin-btn {
-    width: 100%;
-    padding: 1rem;
-    background: var(--primary-color);
-    color: white;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    transition: background 0.3s ease;
-}
-
-.admin-btn:hover {
-    background: var(--primary-dark);
-}
-
-.admin-dashboard {
-    display: none;
-}
-
-.admin-dashboard.active {
-    display: block;
-}
-
-.admin-form {
-    background: var(--bg-white);
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-}
-
-.admin-section {
-    margin-bottom: 3rem;
-}
-
-.admin-section-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-bottom: 1.5rem;
-    color: var(--text-color);
-    border-bottom: 2px solid var(--primary-color);
-    padding-bottom: 0.5rem;
-}
-
-.logout-btn {
-    background: #dc2626;
-    margin-top: 2rem;
-}
-
-.logout-btn:hover {
-    background: #b91c1c;
-}
-
 /* FAQ SECTION */
 .faq-section {
     margin-bottom: 1.5rem;
@@ -1332,6 +1305,17 @@ button {
 @media (max-width: 1200px) {
     .header-content {
         padding: 0.75rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .quote-form {
+        grid-template-columns: 1fr;
+    }
+
+    .quote-form-field-full,
+    .quote-submit {
+        grid-column: auto;
     }
 }
 
@@ -2888,6 +2872,15 @@ input.invalid {
         text-align: center;
     }
 
+    .hero-cta-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+        max-width: 32rem;
+        margin: 0 auto;
+    }
+
     .hero-badge {
         justify-content: center;
         margin: 0 auto 2rem;
@@ -3106,5 +3099,28 @@ input.invalid {
         min-height: 48px;
         display: flex;
         align-items: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .features-header {
+        margin-bottom: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .feature-item {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .feature-visual {
+        display: flex;
+        justify-content: center;
     }
 }
